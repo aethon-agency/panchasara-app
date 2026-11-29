@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Switch,
 } from "react-native";
+import Constants from "expo-constants";
 import { AppHeader } from "@/src/components/AppHeader";
 import { useAuthStore } from "../../../src/stores/authStore";
 import { Ionicons } from "@expo/vector-icons";
@@ -125,6 +126,9 @@ const MenuSection = ({
     </View>
   </View>
 );
+
+// Read from app.json so it stays in sync with each release.
+const APP_VERSION = Constants.expoConfig?.version || "1.0.0";
 
 const LogoutButton = ({
   onPress,
@@ -256,7 +260,14 @@ export default function ProfileScreen() {
 
         <LogoutButton onPress={handleLogout} label={t("common.logoutButton")} />
 
-        <Text style={styles.versionText}>{t("profile.version")}</Text>
+        {/* Label and version number stay in English; names follow the selected language. */}
+        <Text style={styles.versionText}>
+          Version {APP_VERSION} •{" "}
+          {t("profile.familyName")}
+        </Text>
+        <Text style={styles.developerText}>
+          Developed by: {t("profile.developerName")}
+        </Text>
       </ScrollView>
 
       <ConfirmationModal
@@ -444,5 +455,12 @@ const styles = StyleSheet.create({
     color: "#CBD5E1",
     fontSize: 12,
     fontWeight: "500",
+  },
+  developerText: {
+    textAlign: "center",
+    color: "#94A3B8",
+    fontSize: 11,
+    fontWeight: "600",
+    marginTop: 4,
   },
 });

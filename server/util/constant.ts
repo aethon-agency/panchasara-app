@@ -3,6 +3,7 @@ export const TABLE_NAME = {
   CONTACTUS: "contactus",
   DONATIONS: "donations",
   BANNERS: "banners",
+  FEEDBACKS: "feedbacks",
 } as const;
 
 export const COLUMN_NAME = {

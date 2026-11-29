@@ -91,13 +91,16 @@
     "confirmLogoutButton": "Logout",
     "cancelLogoutButton": "Cancel",
     "accountDeactivated": "Your account should be deactivated",
-    "version": "Version 1.0.0 • Panchasara Samaj"
+    "familyName": "Panchasara Parivar",
+    "developerName": "Devam Nalinbhai Panchasara"
   },
   "announcements": {
     "title": "Announcements",
     "subtitle": "News & Updates"
   },
   "announcementDetails": {
+    "contactButton": "Contact for Details",
+    "notFound": "Announcement not found",
     "title": "Announcement",
     "subtitle": "Important Update"
   },
@@ -131,7 +134,8 @@
     "announcements": "Announcements",
     "seeAll": "See All",
     "eventGallery": "Gallery",
-    "upcomingEvent": "Latest Event"
+    "upcomingEvent": "Latest Event",
+    "seeMore": "Learn More"
   },
   "days": {
     "monday": "Monday",
@@ -331,6 +335,14 @@
       "changeBanner": {
         "title": "Change Banner Image",
         "description": "Manage home screen banners"
+      },
+      "manageGalleries": {
+        "title": "Manage Gallery",
+        "description": "Create, edit or delete albums and arrange photos"
+      },
+      "feedback": {
+        "title": "Suggestions & Feedback",
+        "description": "View what users have sent"
       }
     }
   },
@@ -361,7 +373,8 @@
       "title": "Title",
       "month": "Month",
       "year": "Year",
-      "images": "Photos"
+      "images": "Photos",
+      "imagesHint": "Use the ‹ › arrows on a photo to change its position in the album."
     },
     "placeholders": {
       "title": "Enter gallery title",
@@ -380,8 +393,12 @@
       "atLeastOneImage": "Please select at least one photo.",
       "uploadError": "Failed to upload photos. Please try again.",
       "permissionDenied": "Permission to access photos was denied.",
-      "failed": "Failed to create gallery"
-    }
+      "failed": "Failed to create gallery",
+      "updated": "Gallery updated successfully!"
+    },
+    "editHeader": "Edit Gallery Album",
+    "update": "Save Changes",
+    "saving": "Saving..."
   },
   "months": {
     "january": "January",
@@ -474,5 +491,55 @@
     "message": "A new version of the app is available. Please update to continue using the app.",
     "latest": "Latest version:",
     "button": "Update Now"
+  },
+  "manageGalleries": {
+    "header": "Gallery Albums",
+    "subtitle": "Create a new album, or tap an album to edit its details and photos. Use the arrows on each photo to change its order.",
+    "add": "Add New Album",
+    "empty": "No albums yet.",
+    "removed": "Album deleted",
+    "deleteTitle": "Delete album?",
+    "deleteMessage": "\"{{title}}\" and all its photos will be permanently deleted.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "photoCount": "Photos: {{count}}"
+  },
+  "feedback": {
+    "title": "Feedback",
+    "subtitle": "Suggestions & ideas",
+    "intro": "Have an idea to improve the app or the mandir's services? Or want to tell us how we're doing? We read every message.",
+    "labels": {
+      "message": "Your message"
+    },
+    "submit": "Send",
+    "messages": {
+      "success": "Thank you! Your message has been sent.",
+      "tooShort": "Please write a few more words.",
+      "failed": "Could not send. Please try again."
+    },
+    "placeholder": "Write your suggestion or feedback here..."
+  },
+  "manageFeedback": {
+    "header": "Suggestions & Feedback",
+    "empty": "Nothing here yet.",
+    "unknownUser": "Unknown user",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "deleteTitle": "Delete this message?",
+    "deleteMessage": "This cannot be undone.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "removed": "Message deleted",
+    "summary": "{{total}} messages · {{unread}} unread"
+  },
+  "members": {
+    "title": "Members",
+    "subtitle": "Our community",
+    "search": "Search by name or location",
+    "count": "{{total}} members",
+    "countFiltered": "{{shown}} of {{total}} members",
+    "empty": "No members found",
+    "admin": "Admin",
+    "joined": "Joined {{date}}"
   }
 }

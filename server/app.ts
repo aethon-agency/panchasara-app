@@ -8,6 +8,7 @@ import eventRoutes from "./routes/event.js";
 import announcementRoutes from "./routes/announcement.js";
 import galleryRoutes from "./routes/gallery.js";
 import donationRoutes from "./routes/donation.js";
+import feedbackRoutes from "./routes/feedback.js";
 import mediaRoutes from "./routes/media.js";
 import bannerRoutes from "./routes/banner.js";
 import appVersionRoutes from "./routes/appVersion.js";
@@ -34,6 +35,7 @@ app.use("/banners", bannerRoutes);
 app.use("/app-version", appVersionRoutes);
 app.use("/contacts", contactRoutes);
 app.use("/donations", donationRoutes);
+app.use("/feedbacks", feedbackRoutes);
 
 app.get("/", async (req, res) => {
   try {

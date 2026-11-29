@@ -29,10 +29,10 @@ const AdminScreen = () => {
       description: t("admin.menu.addAnnouncement.description"),
     },
     {
-      title: t("admin.menu.addGallery.title"),
+      title: t("admin.menu.manageGalleries.title"),
       icon: "image-multiple",
-      route: "/(user)/(others)/add-gallery" as const,
-      description: t("admin.menu.addGallery.description"),
+      route: "/(user)/(others)/manage-galleries" as const,
+      description: t("admin.menu.manageGalleries.description"),
     },
     {
       title: t("admin.menu.addDonation.title"),
@@ -45,6 +45,12 @@ const AdminScreen = () => {
       icon: "image-edit",
       route: "/(user)/(others)/manage-banners" as const,
       description: t("admin.menu.changeBanner.description"),
+    },
+    {
+      title: t("admin.menu.feedback.title"),
+      icon: "message-text-outline",
+      route: "/(user)/(others)/manage-feedback" as const,
+      description: t("admin.menu.feedback.description"),
     },
   ];
 

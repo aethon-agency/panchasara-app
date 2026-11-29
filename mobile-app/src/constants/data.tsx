@@ -53,15 +53,6 @@ export const EXPLORE_ITEMS = [
     route: "/donations",
   },
   {
-    id: "accounts",
-    title: "accounts.title",
-    subtitle: "accounts.subtitle",
-    icon: (color: string) => (
-      <Ionicons name="card-outline" size={28} color={color} />
-    ),
-    route: "/accounts",
-  },
-  {
     id: "history",
     title: "history.title",
     subtitle: "history.subtitle",
@@ -73,5 +64,27 @@ export const EXPLORE_ITEMS = [
       />
     ),
     route: "/history",
+  },
+  {
+    id: "members",
+    title: "members.title",
+    subtitle: "members.subtitle",
+    icon: (color: string) => (
+      <Ionicons name="people-outline" size={28} color={color} />
+    ),
+    route: "/members",
+  },
+  {
+    id: "feedback",
+    title: "feedback.title",
+    subtitle: "feedback.subtitle",
+    icon: (color: string) => (
+      <MaterialCommunityIcons
+        name="message-draw"
+        size={28}
+        color={color}
+      />
+    ),
+    route: "/feedback",
   },
 ];

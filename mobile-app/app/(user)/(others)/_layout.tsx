@@ -14,6 +14,10 @@ export default function OthersLayout() {
       <Stack.Screen name="add-announcement" />
       <Stack.Screen name="add-donation" />
       <Stack.Screen name="add-gallery" />
+      <Stack.Screen name="manage-galleries" />
+      <Stack.Screen name="feedback" />
+      <Stack.Screen name="members" />
+      <Stack.Screen name="manage-feedback" />
       <Stack.Screen name="manage-banners" />
       <Stack.Screen name="event-history" />
       <Stack.Screen name="guidelines" />

@@ -154,7 +154,7 @@ export default function AnnouncementDetailsScreen() {
                   >
                     <Ionicons name="call-outline" size={20} color="#FFF" />
                     <Text style={styles.actionButtonText}>
-                      Contact for Details
+                      {t("announcementDetails.contactButton")}
                     </Text>
                   </TouchableOpacity>
                 )}
@@ -166,7 +166,7 @@ export default function AnnouncementDetailsScreen() {
             </>
           ) : (
             <View style={styles.errorContainer}>
-              <Text style={styles.errorText}>Announcement not found</Text>
+              <Text style={styles.errorText}>{t("announcementDetails.notFound")}</Text>
             </View>
           )}
         </ScrollView>

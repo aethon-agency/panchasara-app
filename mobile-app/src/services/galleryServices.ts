@@ -36,3 +36,26 @@ export const getGalleryById = async (id: string) => {
     throw error;
   }
 };
+
+export interface Gallery {
+  id: number;
+  title: string;
+  month: number;
+  year: number;
+  images: string[];
+}
+
+// Images are full public URLs in display order (the order shown in the album). Photos left out are deleted
+// from storage by the server.
+export const updateGallery = async (id: number, data: CreateGalleryData) => {
+  return api.put<{ success: boolean; data: Gallery; message?: string }>(
+    `/galleries/${id}`,
+    data,
+  );
+};
+
+export const deleteGallery = async (id: number) => {
+  return api.delete<{ success: boolean; message?: string }>(
+    `/galleries/${id}`,
+  );
+};

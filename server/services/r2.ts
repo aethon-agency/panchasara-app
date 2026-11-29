@@ -132,3 +132,12 @@ export const deleteObject = async (key: string): Promise<boolean> => {
     return false;
   }
 };
+
+/**
+ * Recover the R2 key from a public URL we issued (gallery rows store URLs
+ * only). Returns null for URLs that don't point at our bucket.
+ */
+export const keyFromPublicUrl = (url: string): string | null => {
+  if (!R2_PUBLIC_URL || !url.startsWith(`${R2_PUBLIC_URL}/`)) return null;
+  return url.slice(R2_PUBLIC_URL.length + 1) || null;
+};
