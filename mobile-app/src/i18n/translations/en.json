@@ -159,7 +159,9 @@
     "errorNotFound": "Event not found",
     "errorGoBack": "Go Back",
     "titlePast": "Past Event",
-    "welcomeNotePast": "— This program has concluded —"
+    "welcomeNotePast": "— This program has concluded —",
+    "viewGallery": "View Gallery Photos",
+    "photoCount": "{{count}} photos"
   },
   "contact": {
     "title": "Contact Us",
@@ -343,6 +345,10 @@
       "feedback": {
         "title": "Suggestions & Feedback",
         "description": "View what users have sent"
+      },
+      "managePoonams": {
+        "title": "Manage Poonam",
+        "description": "Create, edit, delete events & attach gallery"
       }
     }
   },
@@ -423,7 +429,8 @@
       "endTime": "End Time",
       "organizer": "Donatee Name",
       "location": "Location",
-      "description": "Description"
+      "description": "Description",
+      "gallery": "Gallery Album (optional)"
     },
     "placeholders": {
       "selectTitle": "Select Poonam Title",
@@ -431,18 +438,24 @@
       "selectTime": "Select Time",
       "organizer": "Shree Jayantibhai Ragvajibhai Panchasara",
       "location": "Location",
-      "description": "Event Description (Optional)"
+      "description": "Event Description (Optional)",
+      "gallery": "Attach a gallery album"
     },
     "modal": {
-      "selectPoonam": "Select Poonam"
+      "selectPoonam": "Select Poonam",
+      "selectGallery": "Select Gallery Album"
     },
     "submit": "Create Poonam",
     "messages": {
       "success": "Poonam event created successfully!",
       "fillRequired": "Please fill in all required fields correctly.",
       "invalidTime": "End time must be after start time",
-      "failed": "Failed to create event"
-    }
+      "failed": "Failed to create event",
+      "updated": "Poonam event updated successfully!"
+    },
+    "editHeader": "Edit Poonam Event",
+    "update": "Save Changes",
+    "noGallery": "No album"
   },
   "addDonation": {
     "header": "Add Donation",
@@ -541,5 +554,17 @@
     "empty": "No members found",
     "admin": "Admin",
     "joined": "Joined {{date}}"
+  },
+  "managePoonams": {
+    "header": "Poonam Events",
+    "subtitle": "Create a new event, or tap an event to edit its details and attach a gallery album.",
+    "add": "Add New Poonam",
+    "empty": "No events yet.",
+    "albumLinked": "Album",
+    "deleteTitle": "Delete event?",
+    "deleteMessage": "\"{{title}}\" on {{date}} will be permanently deleted. Its gallery album is kept.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "removed": "Event deleted"
   }
 }

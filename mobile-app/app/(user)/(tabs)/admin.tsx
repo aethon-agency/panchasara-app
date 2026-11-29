@@ -17,10 +17,10 @@ const AdminScreen = () => {
 
   const menuItems = [
     {
-      title: t("admin.menu.addPoonam.title"),
-      icon: "calendar-plus",
-      route: "/(user)/(others)/add-poonam" as const,
-      description: t("admin.menu.addPoonam.description"),
+      title: t("admin.menu.managePoonams.title"),
+      icon: "calendar-edit",
+      route: "/(user)/(others)/manage-poonams" as const,
+      description: t("admin.menu.managePoonams.description"),
     },
     {
       title: t("admin.menu.addAnnouncement.title"),

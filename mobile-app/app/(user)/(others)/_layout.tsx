@@ -11,6 +11,7 @@ export default function OthersLayout() {
       <Stack.Screen name="history" />
       <Stack.Screen name="profile-details" />
       <Stack.Screen name="add-poonam" />
+      <Stack.Screen name="manage-poonams" />
       <Stack.Screen name="add-announcement" />
       <Stack.Screen name="add-donation" />
       <Stack.Screen name="add-gallery" />

@@ -8,6 +8,7 @@ interface CreatePoonamData {
   organizer?: string;
   description?: string;
   location?: string;
+  galleryId?: number | null; // linked gallery album (admin)
 }
 
 export const createPoonam = async (data: CreatePoonamData) => {
@@ -38,4 +39,17 @@ export const getEventById = async (id: string) => {
     console.error("Error fetching event by id:", error);
     throw error;
   }
+};
+
+// Admin: edit an event (including its linked gallery album).
+export const updatePoonam = async (id: string, data: CreatePoonamData) => {
+  return api.put<{ success: boolean; data: any; message?: string }>(
+    `/events/poonam/${id}`,
+    data,
+  );
+};
+
+// Admin: delete an event.
+export const deletePoonam = async (id: string) => {
+  return api.delete<{ success: boolean; message?: string }>(`/events/${id}`);
 };
