@@ -23,7 +23,24 @@ import {
   parseEventDate,
   startOfToday,
 } from "@/src/utils/functions";
+import { Image } from "expo-image";
 import { getEventById } from "@/src/services/eventServices";
+import { Gallery } from "@/src/services/galleryServices";
+
+const MONTH_KEYS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
 
 export default function EventDetailsScreen() {
   const { id } = useLocalSearchParams();
@@ -31,6 +48,8 @@ export default function EventDetailsScreen() {
   const { t, isGujarati } = useLanguage();
   const [event, setEvent] = useState<MandirEvent | null>(null);
   const [loading, setLoading] = useState(true);
+  // Gallery album linked to this event by an admin (Admin → Manage Poonam).
+  const [linkedGallery, setLinkedGallery] = useState<Gallery | null>(null);
 
   useEffect(() => {
     if (id && typeof id === "string") {
@@ -56,12 +75,28 @@ export default function EventDetailsScreen() {
           location: item.location,
           organizerName: item.organizer_name,
         });
+        setLinkedGallery(item.gallery || null);
       }
     } catch (error) {
       console.error("Failed to fetch event details:", error);
     } finally {
       setLoading(false);
     }
+  };
+
+  const albumDate = (g: Gallery) =>
+    `${t(`months.${MONTH_KEYS[g.month - 1]}`)} ${g.year}`;
+
+  const openGallery = () => {
+    if (!linkedGallery) return;
+    router.push({
+      pathname: "/(user)/(gallery)/details",
+      params: {
+        id: String(linkedGallery.id),
+        title: linkedGallery.title,
+        date: albumDate(linkedGallery),
+      },
+    } as any);
   };
 
   if (loading) {
@@ -243,6 +278,37 @@ export default function EventDetailsScreen() {
               : t("eventDetails.welcomeNote")}
           </Text>
         </LinearGradient>
+
+        {/* Linked gallery album */}
+        {linkedGallery && (
+          <TouchableOpacity
+            style={styles.galleryCard}
+            activeOpacity={0.85}
+            onPress={openGallery}
+          >
+            <Image
+              source={{ uri: linkedGallery.images?.[0] }}
+              style={styles.galleryThumb}
+              contentFit="cover"
+              cachePolicy="memory-disk"
+            />
+            <View style={styles.galleryInfo}>
+              <Text style={styles.galleryLabel}>
+                {t("eventDetails.viewGallery")}
+              </Text>
+              <Text style={styles.galleryTitle} numberOfLines={1}>
+                {linkedGallery.title}
+              </Text>
+              <Text style={styles.galleryMeta}>
+                {albumDate(linkedGallery)} •{" "}
+                {t("eventDetails.photoCount", {
+                  count: linkedGallery.images?.length || 0,
+                })}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={22} color="#EA580C" />
+          </TouchableOpacity>
+        )}
 
         {/* Action Buttons */}
         <View style={styles.actionSection}>
@@ -472,6 +538,42 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
     paddingTop: 10,
   },
+  galleryCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 25,
+    padding: 12,
+    borderRadius: 18,
+    backgroundColor: "#FFF",
+    borderWidth: 1.5,
+    borderColor: "#FED7AA",
+    elevation: 2,
+    shadowColor: "#92400E",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+  },
+  galleryThumb: {
+    width: 64,
+    height: 64,
+    borderRadius: 12,
+    backgroundColor: "#F5F5F4",
+  },
+  galleryInfo: { flex: 1, marginHorizontal: 12 },
+  galleryLabel: {
+    fontSize: 11,
+    fontWeight: "800",
+    color: "#EA580C",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+  },
+  galleryTitle: {
+    fontSize: 16,
+    fontWeight: "800",
+    color: "#431407",
+    marginTop: 2,
+  },
+  galleryMeta: { fontSize: 12, color: "#78716C", marginTop: 2 },
   actionSection: {
     marginTop: 25,
     alignItems: "center",

@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { COLORS } from "../src/constants/colors";
@@ -8,14 +8,20 @@ import { ToastProvider } from "../src/contexts/ToastProvider";
 import { useAuthStore } from "../src/stores/authStore";
 import { useVersionGate } from "../src/hooks/useVersionGate";
 import { ForceUpdateModal } from "../src/components/ForceUpdateModal";
-import "../src/i18n";
+import { languageReady } from "../src/i18n";
 
 export default function RootLayout() {
   const { authLoading, token } = useAuthStore();
   const { fontsLoaded } = useAppFonts();
   const { forceUpdate, storeUrl, latestVersion } = useVersionGate();
+  const [languageLoaded, setLanguageLoaded] = useState(false);
 
-  if (!fontsLoaded || authLoading) return null;
+  // Apply the language saved on the last run before the first screen shows.
+  useEffect(() => {
+    languageReady.finally(() => setLanguageLoaded(true));
+  }, []);
+
+  if (!fontsLoaded || authLoading || !languageLoaded) return null;
 
   if (authLoading || !fontsLoaded) {
     return (

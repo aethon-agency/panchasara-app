@@ -8,7 +8,10 @@ import {
   FlatList,
   RefreshControl,
   ActivityIndicator,
+  Text,
+  TouchableOpacity,
 } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { useAuthStore } from "../../../src/stores/authStore";
 import { AppHeader } from "@/src/components/AppHeader";
@@ -385,6 +388,25 @@ const HomeScreen = () => {
             </Section>
           )
         )}
+
+        {/* End of feed: jump to the Explore tab for everything else */}
+        {!loading && (
+          <View style={styles.seeMoreWrap}>
+            <View style={styles.seeMoreDivider} />
+            <TouchableOpacity
+              style={styles.seeMoreButton}
+              activeOpacity={0.8}
+              onPress={() => router.navigate("/(user)/(tabs)/explore" as any)}
+            >
+              <Text style={styles.seeMoreText}>{t("home.seeMore")}</Text>
+              <MaterialCommunityIcons
+                name="arrow-right"
+                size={18}
+                color="#EA580C"
+              />
+            </TouchableOpacity>
+          </View>
+        )}
       </ScrollView>
     </View>
   );
@@ -396,6 +418,32 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FCF9F1",
+  },
+
+  seeMoreWrap: {
+    paddingHorizontal: 20,
+  },
+  seeMoreDivider: {
+    height: 1,
+    backgroundColor: "#FED7AA",
+    marginTop: 16, // gap from the gallery section above
+    marginBottom: 16,
+  },
+  seeMoreButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    paddingVertical: 14,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: "#FED7AA",
+    backgroundColor: "#FFF",
+  },
+  seeMoreText: {
+    fontSize: 15,
+    fontWeight: "800",
+    color: "#EA580C",
   },
 
   scrollContent: {

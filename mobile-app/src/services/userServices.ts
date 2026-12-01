@@ -40,3 +40,20 @@ export const setNotificationsEnabled = async (enabled: boolean) => {
     throw err;
   }
 };
+
+export interface Member {
+  id: string;
+  firstName: string;
+  middleName?: string | null;
+  lastName?: string | null;
+  location?: string | null;
+  joinedAt?: string | null;
+  isAdmin: boolean;
+  mobileNumber?: string; // only present when the viewer is an admin
+}
+
+export const getMembers = async () => {
+  return api.get<{ success: boolean; data: Member[]; viewerIsAdmin: boolean }>(
+    "/user/members",
+  );
+};

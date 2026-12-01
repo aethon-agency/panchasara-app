@@ -180,4 +180,48 @@ router.patch(
   },
 );
 
+// GET /user/members - everyone who has registered, A→Z by first name.
+// Any logged-in user can view names/locations; mobile numbers are only
+// returned to admins, to keep members' phone numbers private.
+router.get("/members", middleware, async (req: Request, res: Response) => {
+  try {
+    const userId = (req as AuthRequest).user.id;
+
+    const { data: me } = await supabase
+      .from(TABLE_NAME.USERS)
+      .select("is_admin")
+      .eq("id", userId)
+      .single();
+    const viewerIsAdmin = Boolean(me?.is_admin);
+
+    const { data, error } = await supabase
+      .from(TABLE_NAME.USERS)
+      .select(
+        "id, firstname, middlename, lastname, location, createdat, is_admin, mobilenumber",
+      )
+      .order("firstname", { ascending: true });
+
+    if (error) throw new Error(error.message);
+
+    const members = (data || []).map((u) => ({
+      id: u.id,
+      firstName: u.firstname,
+      middleName: u.middlename,
+      lastName: u.lastname,
+      location: u.location,
+      joinedAt: u.createdat,
+      isAdmin: Boolean(u.is_admin),
+      ...(viewerIsAdmin ? { mobileNumber: u.mobilenumber } : {}),
+    }));
+
+    return res.json({ success: true, data: members, viewerIsAdmin });
+  } catch (error: any) {
+    console.error("Error fetching members:", error);
+    return res.status(500).json({
+      success: false,
+      error: error.message || "Failed to fetch members",
+    });
+  }
+});
+
 export default router;

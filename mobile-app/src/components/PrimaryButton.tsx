@@ -15,6 +15,8 @@ interface PrimaryButtonProps {
   onPress: () => void;
   label: string;
   loading?: boolean;
+  /** Text shown next to the spinner while loading (e.g. "Uploading 2 of 5"). */
+  loadingLabel?: string;
   disabled?: boolean;
   icon?: keyof typeof MaterialCommunityIcons.glyphMap;
   colors?: readonly [string, string, ...string[]];
@@ -30,6 +32,7 @@ export const PrimaryButton = ({
   onPress,
   label,
   loading = false,
+  loadingLabel,
   disabled = false,
   icon,
   colors = DEFAULT_COLORS,
@@ -64,7 +67,14 @@ export const PrimaryButton = ({
         )}
 
         {loading ? (
-          <ActivityIndicator color="#FFF" size="small" />
+          <View style={styles.content}>
+            <ActivityIndicator color="#FFF" size="small" />
+            {loadingLabel ? (
+              <Text style={[styles.text, styles.loadingText]} numberOfLines={1}>
+                {loadingLabel}
+              </Text>
+            ) : null}
+          </View>
         ) : (
           <View style={styles.content}>
             <Text style={styles.text}>{label}</Text>
@@ -124,5 +134,9 @@ const styles = StyleSheet.create({
   },
   icon: {
     marginLeft: 10,
+  },
+  loadingText: {
+    marginLeft: 10,
+    fontSize: 16,
   },
 });

@@ -14,6 +14,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { AppHeader } from "@/src/components/AppHeader";
 import { getGalleryById } from "@/src/services/galleryServices";
 import { Toast } from "@/src/contexts/ToastProvider";
+import { ImageViewer } from "@/src/components/ImageViewer";
 
 const { width } = Dimensions.get("window");
 const IMAGE_SIZE = (width - 48) / 2;
@@ -25,6 +26,7 @@ export default function GalleryDetailsScreen() {
 
   const [gallery, setGallery] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
   useEffect(() => {
     fetchGallery();
@@ -90,6 +92,7 @@ export default function GalleryDetailsScreen() {
               key={index}
               activeOpacity={0.9}
               style={styles.imageContainer}
+              onPress={() => setViewerIndex(index)}
             >
               <Image source={{ uri: img }} style={styles.image} />
             </TouchableOpacity>
@@ -102,6 +105,13 @@ export default function GalleryDetailsScreen() {
           </Text>
         </View>
       </ScrollView>
+
+      <ImageViewer
+        images={images}
+        visible={viewerIndex !== null}
+        initialIndex={viewerIndex ?? 0}
+        onClose={() => setViewerIndex(null)}
+      />
     </View>
   );
 }

@@ -91,13 +91,16 @@
     "confirmLogoutButton": "Logout",
     "cancelLogoutButton": "Cancel",
     "accountDeactivated": "Your account should be deactivated",
-    "version": "Version 1.0.0 • Panchasara Samaj"
+    "familyName": "Panchasara Parivar",
+    "developerName": "Devam Nalinbhai Panchasara"
   },
   "announcements": {
     "title": "Announcements",
     "subtitle": "News & Updates"
   },
   "announcementDetails": {
+    "contactButton": "Contact for Details",
+    "notFound": "Announcement not found",
     "title": "Announcement",
     "subtitle": "Important Update"
   },
@@ -131,7 +134,8 @@
     "announcements": "Announcements",
     "seeAll": "See All",
     "eventGallery": "Gallery",
-    "upcomingEvent": "Latest Event"
+    "upcomingEvent": "Latest Event",
+    "seeMore": "Learn More"
   },
   "days": {
     "monday": "Monday",
@@ -155,7 +159,9 @@
     "errorNotFound": "Event not found",
     "errorGoBack": "Go Back",
     "titlePast": "Past Event",
-    "welcomeNotePast": "— This program has concluded —"
+    "welcomeNotePast": "— This program has concluded —",
+    "viewGallery": "View Gallery Photos",
+    "photoCount": "{{count}} photos"
   },
   "contact": {
     "title": "Contact Us",
@@ -331,6 +337,18 @@
       "changeBanner": {
         "title": "Change Banner Image",
         "description": "Manage home screen banners"
+      },
+      "manageGalleries": {
+        "title": "Manage Gallery",
+        "description": "Create, edit or delete albums and arrange photos"
+      },
+      "feedback": {
+        "title": "Suggestions & Feedback",
+        "description": "View what users have sent"
+      },
+      "managePoonams": {
+        "title": "Manage Poonam",
+        "description": "Create, edit, delete events & attach gallery"
       }
     }
   },
@@ -361,7 +379,8 @@
       "title": "Title",
       "month": "Month",
       "year": "Year",
-      "images": "Photos"
+      "images": "Photos",
+      "imagesHint": "Use the ‹ › arrows on a photo to change its position in the album."
     },
     "placeholders": {
       "title": "Enter gallery title",
@@ -380,8 +399,12 @@
       "atLeastOneImage": "Please select at least one photo.",
       "uploadError": "Failed to upload photos. Please try again.",
       "permissionDenied": "Permission to access photos was denied.",
-      "failed": "Failed to create gallery"
-    }
+      "failed": "Failed to create gallery",
+      "updated": "Gallery updated successfully!"
+    },
+    "editHeader": "Edit Gallery Album",
+    "update": "Save Changes",
+    "saving": "Saving..."
   },
   "months": {
     "january": "January",
@@ -406,7 +429,8 @@
       "endTime": "End Time",
       "organizer": "Donatee Name",
       "location": "Location",
-      "description": "Description"
+      "description": "Description",
+      "gallery": "Gallery Album (optional)"
     },
     "placeholders": {
       "selectTitle": "Select Poonam Title",
@@ -414,18 +438,24 @@
       "selectTime": "Select Time",
       "organizer": "Shree Jayantibhai Ragvajibhai Panchasara",
       "location": "Location",
-      "description": "Event Description (Optional)"
+      "description": "Event Description (Optional)",
+      "gallery": "Attach a gallery album"
     },
     "modal": {
-      "selectPoonam": "Select Poonam"
+      "selectPoonam": "Select Poonam",
+      "selectGallery": "Select Gallery Album"
     },
     "submit": "Create Poonam",
     "messages": {
       "success": "Poonam event created successfully!",
       "fillRequired": "Please fill in all required fields correctly.",
       "invalidTime": "End time must be after start time",
-      "failed": "Failed to create event"
-    }
+      "failed": "Failed to create event",
+      "updated": "Poonam event updated successfully!"
+    },
+    "editHeader": "Edit Poonam Event",
+    "update": "Save Changes",
+    "noGallery": "No album"
   },
   "addDonation": {
     "header": "Add Donation",
@@ -474,5 +504,67 @@
     "message": "A new version of the app is available. Please update to continue using the app.",
     "latest": "Latest version:",
     "button": "Update Now"
+  },
+  "manageGalleries": {
+    "header": "Gallery Albums",
+    "subtitle": "Create a new album, or tap an album to edit its details and photos. Use the arrows on each photo to change its order.",
+    "add": "Add New Album",
+    "empty": "No albums yet.",
+    "removed": "Album deleted",
+    "deleteTitle": "Delete album?",
+    "deleteMessage": "\"{{title}}\" and all its photos will be permanently deleted.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "photoCount": "Photos: {{count}}"
+  },
+  "feedback": {
+    "title": "Feedback",
+    "subtitle": "Suggestions & ideas",
+    "intro": "Have an idea to improve the app or the mandir's services? Or want to tell us how we're doing? We read every message.",
+    "labels": {
+      "message": "Your message"
+    },
+    "submit": "Send",
+    "messages": {
+      "success": "Thank you! Your message has been sent.",
+      "tooShort": "Please write a few more words.",
+      "failed": "Could not send. Please try again."
+    },
+    "placeholder": "Write your suggestion or feedback here..."
+  },
+  "manageFeedback": {
+    "header": "Suggestions & Feedback",
+    "empty": "Nothing here yet.",
+    "unknownUser": "Unknown user",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "deleteTitle": "Delete this message?",
+    "deleteMessage": "This cannot be undone.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "removed": "Message deleted",
+    "summary": "{{total}} messages · {{unread}} unread"
+  },
+  "members": {
+    "title": "Members",
+    "subtitle": "Our community",
+    "search": "Search by name or location",
+    "count": "{{total}} members",
+    "countFiltered": "{{shown}} of {{total}} members",
+    "empty": "No members found",
+    "admin": "Admin",
+    "joined": "Joined {{date}}"
+  },
+  "managePoonams": {
+    "header": "Poonam Events",
+    "subtitle": "Create a new event, or tap an event to edit its details and attach a gallery album.",
+    "add": "Add New Poonam",
+    "empty": "No events yet.",
+    "albumLinked": "Album",
+    "deleteTitle": "Delete event?",
+    "deleteMessage": "\"{{title}}\" on {{date}} will be permanently deleted. Its gallery album is kept.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "removed": "Event deleted"
   }
 }
